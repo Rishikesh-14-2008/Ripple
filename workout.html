@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ripple - Teen Wellness Hub - Workouts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="workout.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">
+            Ripple
+        </div>
+        <nav class="nav">
+            <div class="pagination">
+                <a href="index.html" onclick="showPage('home')">Home</a>
+                <a href="dashboard.html" onclick="showPage('dashboard')">Dashboard</a>
+                <a href="workout.html" onclick="showPage('workouts')" class="active">Workouts</a>
+                <a href="nutrition.html" onclick="showPage('nutrition')">Nutrition</a>
+                <a href="sleep.html" onclick="showPage('sleep')">Sleep</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <main class="workout-content">
+        <!-- Hero Section -->
+        <section class="workout-hero">
+            <div class="hero-content">
+                <h1>💪 Your Fitness Journey</h1>
+                <p class="subtitle">Discover workouts designed for teens, track your progress, and build healthy habits</p>
+                <div class="stats-preview">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalWorkouts">47</span>
+                        <span class="stat-label">Workouts Available</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedToday">3</span>
+                        <span class="stat-label">Completed Today</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="weeklyStreak">7</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Categories -->
+        <section class="workout-categories">
+            <div class="section-header">
+                <h2>🎯 Workout Categories</h2>
+                <p>Choose the perfect workout type for your mood and goals</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card" data-category="cardio" onclick="filterWorkouts('cardio')">
+                    <div class="category-icon">🏃‍♂️</div>
+                    <h3>Cardio Blast</h3>
+                    <p>Get your heart pumping with energizing cardio workouts</p>
+                    <span class="workout-count">12 workouts</span>
+                </div>
+                
+                <div class="category-card" data-category="strength" onclick="filterWorkouts('strength')">
+                    <div class="category-icon">💪</div>
+                    <h3>Strength Training</h3>
+                    <p>Build muscle and increase strength with targeted exercises</p>
+                    <span class="workout-count">15 workouts</span>
+                </div>
+                
+                <div class="category-card" data-category="yoga" onclick="filterWorkouts('yoga')">
+                    <div class="category-icon">🧘‍♀️</div>
+                    <h3>Yoga & Flexibility</h3>
+                    <p>Improve flexibility and find inner peace through yoga</p>
+                    <span class="workout-count">8 workouts</span>
+                </div>
+                
+                <div class="category-card" data-category="hiit" onclick="filterWorkouts('hiit')">
+                    <div class="category-icon">⚡</div>
+                    <h3>HIIT Training</h3>
+                    <p>High-intensity workouts for maximum results in minimal time</p>
+                    <span class="workout-count">10 workouts</span>
+                </div>
+                
+                <div class="category-card" data-category="dance" onclick="filterWorkouts('dance')">
+                    <div class="category-icon">💃</div>
+                    <h3>Dance Fitness</h3>
+                    <p>Move to the beat with fun, energetic dance workouts</p>
+                    <span class="workout-count">6 workouts</span>
+                </div>
+                
+                <div class="category-card" data-category="sports" onclick="filterWorkouts('sports')">
+                    <div class="category-icon">⚽</div>
+                    <h3>Sports Training</h3>
+                    <p>Sport-specific training to improve your game performance</p>
+                    <span class="workout-count">9 workouts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Controls -->
+        <section class="workout-controls">
+            <div class="control-buttons">
+                <button class="filter-btn active" onclick="showAllWorkouts()">All Workouts</button>
+                <button class="filter-btn" onclick="filterWorkouts('beginner')">Beginner</button>
+                <button class="filter-btn" onclick="filterWorkouts('intermediate')">Intermediate</button>
+                <button class="filter-btn" onclick="filterWorkouts('advanced')">Advanced</button>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="workoutSearch" placeholder="Search workouts..." onkeyup="searchWorkouts()">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="sort-container">
+                <select id="sortWorkouts" onchange="sortWorkouts()">
+                    <option value="name">Sort by Name</option>
+                    <option value="duration">Sort by Duration</option>
+                    <option value="difficulty">Sort by Difficulty</option>
+                    <option value="popular">Most Popular</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Workout Grid -->
+        <section class="workout-grid-section">
+            <div class="workout-grid" id="workoutGrid">
+                <!-- Workouts will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Quick Start Workout Modal -->
+        <div id="workoutModal" class="modal">
+            <div class="modal-content workout-modal">
+                <div class="modal-header">
+                    <h3 id="modalWorkoutTitle">🏃‍♂️ Morning Cardio Blast</h3>
+                    <span class="close" onclick="closeWorkoutModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="workout-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span class="detail-value" id="modalDuration">20 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Difficulty:</span>
+                            <span class="detail-value" id="modalDifficulty">Intermediate</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Equipment:</span>
+                            <span class="detail-value" id="modalEquipment">None required</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Calories:</span>
+                            <span class="detail-value" id="modalCalories">~180 cal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="workout-description">
+                        <h4>Workout Description</h4>
+                        <p id="modalDescription">
+                            A high-energy cardio workout designed to kickstart your day. This routine combines jumping jacks, 
+                            burpees, mountain climbers, and other bodyweight exercises to get your heart rate up and boost your metabolism.
+                        </p>
+                    </div>
+                    
+                    <div class="exercise-preview">
+                        <h4>Exercises Included</h4>
+                        <div class="exercise-list" id="modalExercises">
+                            <!-- Exercises will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="start-workout-btn" onclick="startWorkout()">
+                        🚀 Start Workout
+                    </button>
+                    <button class="save-workout-btn" onclick="saveWorkout()">
+                        💾 Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workout Timer Modal -->
+        <div id="timerModal" class="modal">
+            <div class="modal-content timer-modal">
+                <div class="timer-header">
+                    <h3 id="timerWorkoutTitle">🏃‍♂️ Morning Cardio Blast</h3>
+                    <div class="timer-controls">
+                        <button class="timer-btn" onclick="pauseWorkout()" id="pauseBtn">⏸️</button>
+                        <button class="timer-btn" onclick="stopWorkout()">⏹️</button>
+                    </div>
+                </div>
+                <div class="timer-body">
+                    <div class="current-exercise">
+                        <h2 id="currentExercise">Jumping Jacks</h2>
+                        <div class="exercise-timer">
+                            <div class="timer-circle">
+                                <svg class="timer-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="timer-background"></circle>
+                                    <circle cx="50" cy="50" r="45" class="timer-progress" id="timerProgress"></circle>
+                                </svg>
+                                <div class="timer-display">
+                                    <span id="timerMinutes">00</span>:<span id="timerSeconds">30</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="exercise-instruction" id="exerciseInstruction">
+                            Jump with feet apart while raising arms overhead, then return to starting position
+                        </p>
+                    </div>
+                    <div class="workout-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="workoutProgress"></div>
+                        </div>
+                        <span class="progress-text">
+                            Exercise <span id="currentExerciseNum">1</span> of <span id="totalExercises">8</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="workout.js"></script>
+</body>
+</html>

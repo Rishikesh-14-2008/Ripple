@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ripple - Teen Wellness Hub - Nutrition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="nutrition.css" />
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="logo">
+        Ripple
+        </div>
+        <nav class="nav">
+        <div class="pagination">
+            <a href="index.html" onclick="showPage('home')">Home</a>
+            <a href="dashboard.html" onclick="showPage('dashboard')">Dashboard</a>
+            <a href="workout.html" onclick="showPage('workouts')">Workouts</a>
+            <a href="nutrition.html" onclick="showPage('nutrition')">Nutrition</a>
+            <a href="sleep.html" onclick="showPage('sleep')">Sleep</a>
+        </div>
+        
+        </nav>
+  </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>🥗 Nutrition Hub</h1>
+                <p class="hero-subtitle">Discover healthy foods, track your intake, and build better eating habits with personalized nutrition insights</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-number" data-target="1847">0</div>
+                        <div class="stat-label">Calories Today</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" data-progress="84"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-number" data-target="6">0</div>
+                        <div class="stat-label">Glasses of Water</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" data-progress="75"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🍽️</div>
+                        <div class="stat-number" data-target="3">0</div>
+                        <div class="stat-label">Meals Logged</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" data-progress="100"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number" data-target="85">0</div>
+                        <div class="stat-label">Nutrition Score</div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" data-progress="85"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Categories -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🎯 Food Categories</h2>
+                    <p>Explore different food groups and learn about balanced nutrition</p>
+                </div>
+                
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Controls -->
+        <section class="food-controls-section">
+            <div class="container">
+                <div class="food-controls">
+                    <div class="control-group">
+                        <label class="control-label">Filter by:</label>
+                        <div class="filter-buttons" id="filterButtons">
+                            <button class="filter-btn active" data-filter="all">All Foods</button>
+                            <button class="filter-btn" data-filter="favorites">❤️ My Favorites</button>
+                            <button class="filter-btn" data-filter="high-protein">High Protein</button>
+                            <button class="filter-btn" data-filter="low-calorie">Low Calorie</button>
+                            <button class="filter-btn" data-filter="superfoods">Superfoods</button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="search-container">
+                            <input type="text" id="foodSearch" placeholder="Search foods..." class="search-input">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <select id="sortFoods" class="sort-select">
+                            <option value="name">Sort by Name</option>
+                            <option value="calories-low">Calories (Low to High)</option>
+                            <option value="calories-high">Calories (High to Low)</option>
+                            <option value="protein-high">Protein (High to Low)</option>
+                            <option value="carbs-low">Carbs (Low to High)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Grid -->
+        <section class="section">
+            <div class="container">
+                <div class="food-grid" id="foodGrid">
+                    <!-- Foods will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Goals -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>📊 Daily Nutrition Goals</h2>
+                    <p>Track your progress towards a balanced diet</p>
+                </div>
+                
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">🔥</div>
+                            <div class="goal-info">
+                                <h3>Calories</h3>
+                                <span class="goal-target">Goal: 2,200 kcal</span>
+                            </div>
+                            <div class="goal-percentage" id="caloriePercentage">84%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" data-progress="84" id="calorieProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current" id="currentCalories">1,847 kcal</span>
+                            <span class="remaining" id="remainingCalories">353 left</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">💪</div>
+                            <div class="goal-info">
+                                <h3>Protein</h3>
+                                <span class="goal-target">Goal: 55g</span>
+                            </div>
+                            <div class="goal-percentage" id="proteinPercentage">67%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" data-progress="67" id="proteinProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current" id="currentProtein">37g</span>
+                            <span class="remaining" id="remainingProtein">18g left</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">🌾</div>
+                            <div class="goal-info">
+                                <h3>Carbohydrates</h3>
+                                <span class="goal-target">Goal: 275g</span>
+                            </div>
+                            <div class="goal-percentage" id="carbsPercentage">72%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" data-progress="72" id="carbsProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current" id="currentCarbs">198g</span>
+                            <span class="remaining" id="remainingCarbs">77g left</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">🥑</div>
+                            <div class="goal-info">
+                                <h3>Healthy Fats</h3>
+                                <span class="goal-target">Goal: 73g</span>
+                            </div>
+                            <div class="goal-percentage" id="fatsPercentage">89%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" data-progress="89" id="fatsProgress"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current" id="currentFats">65g</span>
+                            <span class="remaining" id="remainingFats">8g left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meal Planner -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🍽️ Daily Meal Plan</h2>
+                    <p>Plan your meals for optimal nutrition throughout the day</p>
+                </div>
+                
+                <div class="meals-grid">
+                    <div class="meal-card" data-meal-type="breakfast">
+                        <div class="meal-header">
+                            <div class="meal-icon">🌅</div>
+                            <div class="meal-info">
+                                <h3>Breakfast</h3>
+                                <span class="meal-time">7:00 AM</span>
+                            </div>
+                            <div class="meal-calories" id="breakfastCalories">387 kcal</div>
+                        </div>
+                        <div class="meal-items" id="breakfastItems">
+                            <div class="meal-item">
+                                <span class="item-emoji">🥣</span>
+                                <span class="item-name">Oatmeal with berries</span>
+                                <span class="item-calories">245 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="item-emoji">🥛</span>
+                                <span class="item-name">Greek yogurt</span>
+                                <span class="item-calories">142 kcal</span>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="nutritionApp.showAddFoodDialog('breakfast')">+ Add Food</button>
+                    </div>
+
+                    <div class="meal-card" data-meal-type="lunch">
+                        <div class="meal-header">
+                            <div class="meal-icon">☀️</div>
+                            <div class="meal-info">
+                                <h3>Lunch</h3>
+                                <span class="meal-time">12:30 PM</span>
+                            </div>
+                            <div class="meal-calories" id="lunchCalories">523 kcal</div>
+                        </div>
+                        <div class="meal-items" id="lunchItems">
+                            <div class="meal-item">
+                                <span class="item-emoji">🥗</span>
+                                <span class="item-name">Quinoa salad</span>
+                                <span class="item-calories">334 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="item-emoji">🍗</span>
+                                <span class="item-name">Grilled chicken</span>
+                                <span class="item-calories">189 kcal</span>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="nutritionApp.showAddFoodDialog('lunch')">+ Add Food</button>
+                    </div>
+
+                    <div class="meal-card" data-meal-type="dinner">
+                        <div class="meal-header">
+                            <div class="meal-icon">🌆</div>
+                            <div class="meal-info">
+                                <h3>Dinner</h3>
+                                <span class="meal-time">7:00 PM</span>
+                            </div>
+                            <div class="meal-calories" id="dinnerCalories">612 kcal</div>
+                        </div>
+                        <div class="meal-items" id="dinnerItems">
+                            <div class="meal-item">
+                                <span class="item-emoji">🐟</span>
+                                <span class="item-name">Baked salmon</span>
+                                <span class="item-calories">367 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="item-emoji">🥦</span>
+                                <span class="item-name">Steamed vegetables</span>
+                                <span class="item-calories">245 kcal</span>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="nutritionApp.showAddFoodDialog('dinner')">+ Add Food</button>
+                    </div>
+
+                    <div class="meal-card" data-meal-type="snacks">
+                        <div class="meal-header">
+                            <div class="meal-icon">🍎</div>
+                            <div class="meal-info">
+                                <h3>Snacks</h3>
+                                <span class="meal-time">Throughout day</span>
+                            </div>
+                            <div class="meal-calories" id="snacksCalories">325 kcal</div>
+                        </div>
+                        <div class="meal-items" id="snacksItems">
+                            <div class="meal-item">
+                                <span class="item-emoji">🥜</span>
+                                <span class="item-name">Mixed nuts</span>
+                                <span class="item-calories">168 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="item-emoji">🍌</span>
+                                <span class="item-name">Banana</span>
+                                <span class="item-calories">157 kcal</span>
+                            </div>
+                        </div>
+                        <button class="add-item-btn" onclick="nutritionApp.showAddFoodDialog('snacks')">+ Add Food</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Food Detail Modal -->
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalFoodTitle"></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-food-visual" id="modalFoodVisual"></div>
+                <div class="modal-nutrition-grid" id="modalNutritionGrid">
+                    <!-- Nutrition details will be populated by JavaScript -->
+                </div>
+                <div class="modal-benefits" id="modalBenefits">
+                    <!-- Health benefits will be populated by JavaScript -->
+                </div>
+                <div class="serving-controls">
+                    <label>Serving Size:</label>
+                    <div class="serving-adjuster">
+                        <button class="serving-btn" id="decreaseServing">-</button>
+                        <span id="servingAmount">1</span>
+                        <span id="servingUnit">medium</span>
+                        <button class="serving-btn" id="increaseServing">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="addToMealBtn">
+                    <span>➕</span> Add to Meal
+                </button>
+                <button class="btn btn-secondary" id="favoriteBtn">
+                    <span id="favoriteIcon">❤️</span> <span id="favoriteText">Favorite</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Food Modal -->
+    <div id="addFoodModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Food to <span id="targetMealTitle"></span></h3>
+                <button class="modal-close" onclick="nutritionApp.closeAddFoodModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="food-selection-grid" id="foodSelectionGrid">
+                    <!-- Available foods will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="nutrition.js"></script>
+</body>
+</html>

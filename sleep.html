@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Tracker - Dream Well</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sleep.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles"></div>
+
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="logo">
+        Ripple
+        </div>
+        <nav class="nav">
+        <div class="pagination">
+            <a href="index.html" onclick="showPage('home')">Home</a>
+            <a href="dashboard.html" onclick="showPage('dashboard')">Dashboard</a>
+            <a href="workout.html" onclick="showPage('workouts')">Workouts</a>
+            <a href="nutrition.html" onclick="showPage('nutrition')">Nutrition</a>
+            <a href="sleep.html" onclick="showPage('sleep')">Sleep</a>
+        </div>
+        
+        </nav>
+  </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Track Your Sleep Journey</h1>
+                <p class="hero-subtitle">Monitor your sleep patterns, improve your rest quality, and wake up refreshed every day</p>
+                
+                <div class="sleep-stats-grid">
+                    <div class="sleep-stat-card">
+                        <div class="stat-icon">😴</div>
+                        <span class="stat-number" id="avg-sleep">7.5</span>
+                        <div class="stat-label">Hours Average</div>
+                    </div>
+                    <div class="sleep-stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <span class="stat-number" id="sleep-quality">85%</span>
+                        <div class="stat-label">Quality Score</div>
+                    </div>
+                    <div class="sleep-stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <span class="stat-number" id="goal-progress">12</span>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="sleep-stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <span class="stat-number" id="consistency">92%</span>
+                        <div class="stat-label">Consistency</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Log Sleep Section -->
+        <section class="section" id="log-sleep">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Log Your Sleep</h2>
+                    <p>Record your sleep data to track patterns and improve your rest quality</p>
+                </div>
+
+                <div class="sleep-log-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                🛏️ Bedtime
+                            </label>
+                            <input type="time" class="form-input" id="bedtime" value="22:30">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                ⏰ Wake Time
+                            </label>
+                            <input type="time" class="form-input" id="waketime" value="06:30">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                📅 Sleep Date
+                            </label>
+                            <input type="date" class="form-input" id="sleep-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                ⭐ Sleep Quality
+                            </label>
+                            <div class="quality-buttons">
+                                <button class="quality-btn" data-quality="1">😴 Poor</button>
+                                <button class="quality-btn" data-quality="2">😐 Fair</button>
+                                <button class="quality-btn" data-quality="3">😊 Good</button>
+                                <button class="quality-btn active" data-quality="4">😍 Great</button>
+                                <button class="quality-btn" data-quality="5">🤩 Perfect</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label class="form-label">
+                            📝 Sleep Notes (Optional)
+                        </label>
+                        <textarea class="form-input" id="sleep-notes" placeholder="How did you sleep? Any factors that affected your rest?"></textarea>
+                    </div>
+                    <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-primary" id="save-sleep">💾 Save Sleep Log</button>
+                        <button class="btn btn-secondary" id="clear-form">🗑️ Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sleep Records Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Recent Sleep Records</h2>
+                    <p>Your sleep history and patterns over time</p>
+                </div>
+
+                <div class="sleep-records-grid" id="sleep-records">
+                    <!-- Sleep records will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sleep Goals Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sleep Goals</h2>
+                    <p>Track your progress towards better sleep habits</p>
+                </div>
+
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">🎯</div>
+                            <div class="goal-info">
+                                <h3>Sleep Duration</h3>
+                                <div class="goal-target">Target: 8 hours</div>
+                            </div>
+                            <div class="goal-percentage">87%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 87%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current">Current: 7.5h</span>
+                            <span>Remaining: 0.5h</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">⏰</div>
+                            <div class="goal-info">
+                                <h3>Bedtime Consistency</h3>
+                                <div class="goal-target">Target: 10:30 PM ±30min</div>
+                            </div>
+                            <div class="goal-percentage">92%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current">Avg: 10:25 PM</span>
+                            <span>12 day streak</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <div class="goal-icon">⭐</div>
+                            <div class="goal-info">
+                                <h3>Sleep Quality</h3>
+                                <div class="goal-target">Target: 4+ stars</div>
+                            </div>
+                            <div class="goal-percentage">85%</div>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="goal-stats">
+                            <span class="current">Avg: 4.2 stars</span>
+                            <span>Great progress!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sleep Tips Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sleep Tips</h2>
+                    <p>Expert advice to improve your sleep quality</p>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🌅</div>
+                        <h3>Consistent Schedule</h3>
+                        <p>Go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">📱</div>
+                        <h3>Digital Detox</h3>
+                        <p>Avoid screens for at least 1 hour before bedtime. Blue light can interfere with your natural sleep-wake cycle.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🛏️</div>
+                        <h3>Optimal Environment</h3>
+                        <p>Keep your bedroom cool (60-67°F), dark, and quiet. Consider blackout curtains and white noise machines.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">☕</div>
+                        <h3>Mind Your Caffeine</h3>
+                        <p>Avoid caffeine 6+ hours before bedtime. It can stay in your system longer than you think and disrupt sleep.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sleep Detail Modal -->
+    <div class="modal" id="sleep-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-date">Sleep Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="sleep-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Duration:</span>
+                        <span class="summary-value" id="modal-duration">8h 30m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Bedtime:</span>
+                        <span class="summary-value" id="modal-bedtime">10:30 PM</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Wake Time:</span>
+                        <span class="summary-value" id="modal-waketime">7:00 AM</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Quality:</span>
+                        <span class="summary-value" id="modal-quality">⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+                <div class="sleep-notes">
+                    <h4>Notes:</h4>
+                    <p id="modal-notes">Felt well-rested. Good night's sleep after evening workout.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="edit-sleep">✏️ Edit</button>
+                <button class="btn btn-primary" id="delete-sleep">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sleep.js"></script>
+</body>
+</html>

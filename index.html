@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ripple - Teen Wellness Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="logo">
+      Ripple
+    </div>
+    <nav class="nav">
+      <div class="pagination">
+        <a href="index.html" onclick="showPage('home')">Home</a>
+        <a href="dashboard.html" onclick="showPage('dashboard')">Dashboard</a>
+        <a href="workout.html" onclick="showPage('workouts')">Workouts</a>
+        <a href="nutrition.html" onclick="showPage('nutrition')">Nutrition</a>
+        <a href="sleep.html" onclick="showPage('sleep')">Sleep</a>
+        <a href="#mentors" onclick="scrollToMentors()">Mentors</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1>Ripple</h1>
+      <p class="subtitle">Your journey to better health starts here</p>
+      <div class="cta-buttons">
+        <a href="workout.html" class="cta-button cta-primary" onclick="openModal('register')">Start Your Journey</a>
+        <a href="#features" class="cta-button cta-secondary">Learn More</a>
+      </div>
+    </div>
+  </main>
+
+  <section class="features-section" id="features">
+    <div class="features-container">
+      <h2>Everything You Need for Wellness</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">💪</span>
+          <h3>Workout Tracking</h3>
+          <p>Log your exercises, track your progress, and build strength with personalized workout plans designed for teens.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🍎</span>
+          <h3>Nutrition Logger</h3>
+          <p>Monitor your food intake, track calories, and learn about healthy eating habits to fuel your growing body.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💧</span>
+          <h3>Hydration Tracker</h3>
+          <p>Stay hydrated with smart reminders and track your daily water intake to maintain optimal health.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">😴</span>
+          <h3>Sleep Monitor</h3>
+          <p>Track your sleep patterns, improve sleep quality, and establish healthy bedtime routines for better rest.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Health Metrics</h3>
+          <p>Monitor vital biometrics like heart rate, weight, and BMI to understand your body's changes over time.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Goal Setting</h3>
+          <p>Set achievable health goals, track your progress, and celebrate milestones on your wellness journey.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Mentor Map Section -->
+  <section class="mentors-section" id="mentors">
+    <div class="mentors-container">
+      <h2>Find Wellness Mentors Near You</h2>
+      <p class="mentors-subtitle">Connect with wellness mentors in your area for personalized guidance and support</p>
+      
+      <div class="mentor-map-container">
+        <div class="map-header">
+          <h3>📍 Mentors in Lincolnshire, IL</h3>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot available"></span>Available</span>
+            <span class="legend-item"><span class="legend-dot busy"></span>Busy</span>
+          </div>
+        </div>
+        
+        <div class="mentor-map" id="mentorMap">
+          <!-- Mentor pins will be dynamically added here -->
+        </div>
+        
+        <div class="mentor-quick-list">
+          <h4>Quick Access</h4>
+          <div class="mentor-chips" id="mentorChips">
+            <!-- Mentor chips will be dynamically added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-container">
+      <h2>Join Thousands of Teens Getting Healthier</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">5,000+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50,000+</div>
+          <div class="stat-label">Workouts Logged</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1M+</div>
+          <div class="stat-label">Meals Tracked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">User Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="social-icons">
+        <a href="#" class="social-icon">📱</a>
+        <a href="#" class="social-icon">🐦</a>
+        <a href="#" class="social-icon">📸</a>
+        <a href="#" class="social-icon">💼</a>
+      </div>
+      <p>&copy; 2025 Ripple. All rights reserved. Empowering teen wellness.</p>
+    </div>
+  </footer>
+
+  <!-- Login/Register Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="loginForm">
+        <h2>Welcome Back</h2>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required>
+          </div>
+          <button type="submit" class="form-submit">Login</button>
+        </form>
+        <div class="form-toggle">
+          Don't have an account? <a href="#" onclick="toggleForm()">Sign up</a>
+        </div>
+      </div>
+      <div id="registerForm" style="display: none;">
+        <h2>Join Ripple</h2>
+        <form onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName" required>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="registerAge">Age</label>
+            <input type="number" id="registerAge" min="13" max="19" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" required>
+          </div>
+          <button type="submit" class="form-submit">Sign Up</button>
+        </form>
+        <div class="form-toggle">
+          Already have an account? <a href="#" onclick="toggleForm()">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mentor Detail Modal -->
+  <div id="mentorModal" class="modal">
+    <div class="modal-content mentor-modal-content">
+      <span class="close" onclick="closeMentorModal()">&times;</span>
+      <div id="mentorDetails">
+        <!-- Mentor details will be dynamically populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

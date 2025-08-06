@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ripple - Teen Wellness Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">
+            Ripple
+        </div>
+        <nav class="nav">
+            <div class="pagination">
+                <a href="index.html" onclick="showPage('home')">Home</a>
+                <a href="dashboard.html" onclick="showPage('dashboard')">Dashboard</a>
+                <a href="workout.html" onclick="showPage('workouts')">Workouts</a>
+                <a href="nutrition.html" onclick="showPage('nutrition')">Nutrition</a>
+                <a href="sleep.html" onclick="showPage('sleep')">Sleep</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="leaderboard-section">
+            <h2>🏆 Weekly Leaderboard</h2>
+            <div class="leaderboard-controls">
+                <button class="refresh-btn" onclick="refreshLeaderboard()">🔄 Refresh</button>
+                <button class="join-btn" onclick="openJoinModal()">➕ Join Leaderboard</button>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterBy('all')">All</button>
+                    <button class="filter-btn" onclick="filterBy('top5')">Top 5</button>
+                    <button class="filter-btn" onclick="filterBy('friends')">Friends</button>
+                </div>
+            </div>
+                <table class="leaderboard">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)" class="sortable">
+                                Rank 
+                                <span class="sort-icon">⬍</span>
+                            </th>
+                            <th onclick="sortTable(1)" class="sortable">
+                                Name 
+                                <span class="sort-icon">⬍</span>
+                            </th>
+                            <th onclick="sortTable(2)" class="sortable">
+                                Points 
+                                <span class="sort-icon">⬍</span>
+                            </th>
+                            <th>Streak</th>
+                            <th>Badge</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="user-stats">
+                <div class="stat-card">
+                    <h3>Your Rank</h3>
+                    <span class="stat-value" id="user-rank">#7</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Your Points</h3>
+                    <span class="stat-value" id="user-points">810</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Weekly Goal</h3>
+                    <span class="stat-value" id="weekly-progress">85%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Leaderboard Modal -->
+        <div id="joinModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎯 Join the Leaderboard</h3>
+                    <span class="close" onclick="closeJoinModal()">&times;</span>
+                </div>
+                <form id="joinForm" onsubmit="handleJoinSubmit(event)">
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" name="userName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="userPoints">Starting Points</label>
+                        <input type="number" id="userPoints" name="userPoints" min="0" max="1000" value="100" required>
+                        <small>Points range: 0-1000</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="userStreak">Current Streak (days)</label>
+                        <input type="number" id="userStreak" name="userStreak" min="0" max="365" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userBadge">Choose Your Badge</label>
+                        <select id="userBadge" name="userBadge" required>
+                            <option value="">Select a badge...</option>
+                            <option value="🌟">🌟 Star</option>
+                            <option value="🔥">🔥 Fire</option>
+                            <option value="⚡">⚡ Lightning</option>
+                            <option value="🚀">🚀 Rocket</option>
+                            <option value="🎯">🎯 Target</option>
+                            <option value="💎">💎 Diamond</option>
+                            <option value="🏆">🏆 Trophy</option>
+                            <option value="🎨">🎨 Art</option>
+                            <option value="🎪">🎪 Circus</option>
+                            <option value="🎭">🎭 Drama</option>
+                            <option value="🎲">🎲 Dice</option>
+                            <option value="🎸">🎸 Guitar</option>
+                            <option value="🌊">🌊 Wave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="isFriend" name="isFriend">
+                            <span class="checkmark"></span>
+                            Add as friend
+                        </label>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="cancel-btn" onclick="closeJoinModal()">Cancel</button>
+                        <button type="submit" class="submit-btn">Join Leaderboard</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
